@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Christmas</title>
+<style>
+  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  body{margin:0;background:linear-gradient(#ffe4e1,#fff5f5);text-align:center;color:#8b0000;overflow-x:hidden}
+  .lights{font-size:20px;letter-spacing:14px;padding:10px}
+  .page{display:none;padding:20px;min-height:90vh;position:relative;z-index:2}
+  .page.active{display:block}
+  h1{color:#d32f2f;font-size:34px}
+  .spidey{width:290px;max-width:82vw;border-radius:24px;animation:bounce 1.4s infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  button{background:#d32f2f;color:white;border:0;border-radius:999px;padding:18px 42px;font-size:20px;font-weight:bold;cursor:pointer}
+  .letter{max-width:650px;margin:15px auto;text-align:left;background:white;padding:35px;border:3px dashed #ef9a9a;border-radius:24px;line-height:1.8;color:#5d2121;font-family:Georgia,serif}
+  .letter h2{color:#d32f2f;text-align:center}
+  .snow{position:fixed;top:-30px;font-size:20px;animation:fall linear infinite;z-index:1}
+  @keyframes fall{to{transform:translateY(110vh)}}
+</style>
+</head>
+<body>
+<div class="lights">❤️🤍🎄🤍❤️🤍🎄🤍❤️</div>
+<div id="snow"></div>
+
+<section id="home" class="page active">
+  <img class="spidey" src="spidey.jpg" alt="Spider-Man">
+  <h1>Ready for your Christmas message? 🎄</h1>
+  <button onclick="showPage('message')">OPEN IT 🎁</button>
+</section>
+
+<section id="message" class="page">
+  <img class="spidey" src="spidey.jpg" alt="Spider-Man">
+  <div class="letter">
+    <h2>Merry Christmas! 🎄❤️</h2>
+    <p>Thank you for all the love, laughter, support and memories you have given me this year. I do not say it enough, but I truly appreciate every single one of you.</p>
+    <p>I hope your Christmas is filled with good food, warm hugs, loud laughter and people who make your heart feel at home.</p>
+    <p>May the new year bring you health, happiness, success and everything you have been praying for.</p>
+    <p>Merry Christmas and lots of love,<br><b>Tumelo</b> ❤️</p>
+  </div>
+  <button onclick="showPage('home')">Go back</button>
+</section>
+
+<script>
+for (let i = 0; i < 30; i++) {
+  const s = document.createElement("div");
+  s.className = "snow";
+  s.textContent = "❄️";
+  s.style.left = Math.random() * 100 + "vw";
+  s.style.animationDuration = (5 + Math.random() * 6) + "s";
+  s.style.animationDelay = (-Math.random() * 8) + "s";
+  document.getElementById("snow").appendChild(s);
+}
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(function(p) {
+    p.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
